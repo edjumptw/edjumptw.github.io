@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>頁面已搬家｜正在為你導向</title>
+<title>找不到這個頁面｜陳執董</title>
 <link rel="icon" type="image/png" href="https://edjumptw.github.io/jump-ai/static/favicon.png">
 <script>
 (function () {
@@ -46,8 +46,11 @@
   for (var j = 0; j < PAGES.length; j++) {
     if (p.indexOf(PAGES[j]) === 0 && PAGES[j].length > target.length) target = PAGES[j];
   }
+  // 找不到對應的現行頁面（只剩根目錄），或是檔案下載（.md、.pdf 等），就留在這頁顯示「找不到」，不要硬導到首頁
+  var isFile = /\.[a-z0-9]{1,5}$/i.test(raw) && !/\.html?$/i.test(raw);
   window.__target = target + location.search + location.hash;
-  if (target !== raw) location.replace(window.__target);
+  if (target !== "/" && !isFile && target !== raw) location.replace(window.__target);
+  else document.documentElement.className = "notfound";
 })();
 </script>
 <style>
@@ -62,14 +65,14 @@ a:hover{background:rgba(212,175,55,.12)}
 </head>
 <body>
 <main>
-<h1>這個頁面已搬家</h1>
-<p>正在帶你前往最新頁面；如果沒有自動跳轉，請從下面選一個入口。</p>
+<h1>找不到這個頁面</h1>
+<p>這個網址不存在，或活動已經結束下架。可以從下面選一個入口。</p>
 <nav>
 <a href="/me/grokbot/">Grok Bot 教學</a>
 <a href="/jump-ai/gift/">同桌專屬實戰乾貨包</a>
 <a href="/kma-kk/">KK 老師實戰課程報名</a>
-<a href="/kma-kk/talks/1119/">免費線上分享會</a>
-<a href="/jump-ai/mom-finance-1203/">媽媽家庭理財教養課</a>
+<a href="/kma-kk/talks/">免費線上分享會</a>
+<a href="/me/">陳執董個人頁</a>
 </nav>
 </main>
 </body>
